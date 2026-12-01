@@ -156,7 +156,7 @@ export default async function buildPlayerExcel(playerMap, sixWeekTimeFrame){
         },
         to: {
             row: rows.length,
-            column:5
+            column: 6
         }
     }
 }

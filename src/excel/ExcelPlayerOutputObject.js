@@ -57,7 +57,7 @@ export default class ExcelPlayerOutputObject {
         this.excelPlayerValues.set('fsXG', Number(fsXG));
         this.excelPlayerValues.set('fsXPts', Number(fsXPts));
         this.excelPlayerValues.set('GIB', Number(ffsPlayerDataValues.get('Goals From Inside Box')));
-        this.excelPlayerValues.set('Goal Inv',  this.createFormula(this.excelPlayerValues.get('FPL Goal Involvement'),100, 2, true, 'divide'));
+        this.excelPlayerValues.set('Goal Inv',  this.createFormula(this.excelPlayerValues.get('FPL Goal Involvement'), 100, 'divide'));
         this.excelPlayerValues.set('Gs', Number(ffsPlayerDataValues.get('Goals')));
         this.excelPlayerValues.set('Headers', Number(ffsPlayerDataValues.get('Headed Goal Attempts')));
         this.excelPlayerValues.set('ICT Index', Number(ffsPlayerDataValues.get('ICT Index')));
@@ -96,55 +96,59 @@ export default class ExcelPlayerOutputObject {
         // this.excelPlayerValues.set('uXA/90', Math.round(underStatPlayerObject.playerXA / timePlayed * 90.0 * 100) / 100);
 
         if(isNaN(Number(this.excelPlayerValues.get('PK Gs'))) || isNaN(Number(this.excelPlayerValues.get('PK Miss')))){
-            this.excelPlayerValues.set('NP Shots', this.createFormula(playerShots, 0, 0, false, 'subtract'));
+            this.excelPlayerValues.set('NP Shots', this.createFormula(playerShots, 0, 'subtract'));
         }
         else{
-            this.excelPlayerValues.set('NP Shots', this.createFormula(playerShots, Number(this.excelPlayerValues.get('PK Gs')) + Number(this.excelPlayerValues.get('PK Miss')), 0, false, 'subtract'));
+            this.excelPlayerValues.set('NP Shots', this.createFormula(playerShots, Number(this.excelPlayerValues.get('PK Gs')) + Number(this.excelPlayerValues.get('PK Miss')), 'subtract'));
         }
 
         if(isNaN(Number(this.excelPlayerValues.get('Gs'))) || isNaN(Number(this.excelPlayerValues.get('PK Gs')))){
-            this.excelPlayerValues.set('Shot Conv %', this.createFormula(0, 0, 2, true, 'divide'));
+            this.excelPlayerValues.set('Shot Conv %', this.createFormula(0, 0, 'divide'));
         }
         else{
-            this.excelPlayerValues.set('Shot Conv %', this.createFormula(Number(this.excelPlayerValues.get('Gs')) - Number(this.excelPlayerValues.get('PK Gs')), this.excelPlayerValues.get('NP Shots'), 2, true, 'divide'));
+            this.excelPlayerValues.set('Shot Conv %', this.createFormula(Number(this.excelPlayerValues.get('Gs')) - Number(this.excelPlayerValues.get('PK Gs')), this.excelPlayerValues.get('NP Shots'), 'divide'));
         }
 
-        this.excelPlayerValues.set('As %', this.createFormula(this.excelPlayerValues.get('As'), this.excelPlayerValues.get('KP'), 2, true, 'divide'));
-        this.excelPlayerValues.set('As / App', this.createFormula(this.excelPlayerValues.get('As'), playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('Base BPS / App', this.createFormula(this.excelPlayerValues.get('Base BPS'), playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('BC / App', this.createFormula(this.excelPlayerValues.get('BC'), playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('BC Conv %', this.createFormula(Number(this.excelPlayerValues.get('BC')) - Number(this.excelPlayerValues.get('BC Miss')), this.excelPlayerValues.get('BC'), 2, true, 'divide'));
+        // console.log(this.playerName + ' : ' + 'KP: ' + this.excelPlayerValues.get('KP'));
+        this.excelPlayerValues.set('As %', this.createFormula(this.excelPlayerValues.get('As'), this.excelPlayerValues.get('KP'), 'divide'));
+        this.excelPlayerValues.set('As / App', this.createFormula(this.excelPlayerValues.get('As'), playerAppearances, 'divide'));
+        this.excelPlayerValues.set('Base BPS / App', this.createFormula(this.excelPlayerValues.get('Base BPS'), playerAppearances, 'divide'));
+        this.excelPlayerValues.set('BC / App', this.createFormula(this.excelPlayerValues.get('BC'), playerAppearances, 'divide'));
+        this.excelPlayerValues.set('BC Conv %', this.createFormula(Number(this.excelPlayerValues.get('BC')) - Number(this.excelPlayerValues.get('BC Miss')), this.excelPlayerValues.get('BC'), 'divide'));
         this.excelPlayerValues.set('BC Scored', this.createFormula(this.excelPlayerValues.get('BC'), this.excelPlayerValues.get('BC Miss'), 0, false, 'subtract'));
-        this.excelPlayerValues.set('BCC / App', this.createFormula(this.excelPlayerValues.get('BC Created'), playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('Bonus / App', this.createFormula(this.excelPlayerValues.get('Bonus'), playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('BPS / Start', this.createFormula(this.excelPlayerValues.get('BPS in Starts'), this.excelPlayerValues.get('Starts'), 1, false, 'divide'));
-        this.excelPlayerValues.set('DC / Start', this.createFormula(this.excelPlayerValues.get('DC in Starts'), this.excelPlayerValues.get('Starts'), 1, false, 'divide'));
-        this.excelPlayerValues.set('DC Pts / Start', this.createFormula(this.excelPlayerValues.get('Def Con Pts'), this.excelPlayerValues.get('Starts'), 1, false, 'divide'));
-        this.excelPlayerValues.set('Total As / App', this.createFormula(this.excelPlayerValues.get('Total As'), playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('fsNPXG / App', this.createFormula(this.excelPlayerValues.get('fsNPXG'), playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('fsNPXPts / App', this.createFormula(fsNPXPts, playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('fsXA / App', this.createFormula(this.excelPlayerValues.get('fsXA'), playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('fsXG / App', this.createFormula(this.excelPlayerValues.get('fsXG'), playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('fsXPts / App', this.createFormula(fsXPts, playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('fsNPXPts / App', this.createFormula(fsNPXPts, playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('Gs / App', this.createFormula(this.excelPlayerValues.get('Gs'), playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('GIB %', this.createFormula(this.excelPlayerValues.get('GIB'), this.excelPlayerValues.get('Gs'), 2, true, 'divide'));
-        this.excelPlayerValues.set('Header %', this.createFormula(this.excelPlayerValues.get('Headers'), playerShots, 2, true, 'divide'));
-        this.excelPlayerValues.set('ICT Index / App', this.createFormula(this.excelPlayerValues.get('ICT Index'), playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('KP / App', this.createFormula(this.excelPlayerValues.get('KP'), playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('Mins / App', this.createFormula(this.excelPlayerValues.get('Mins'), playerAppearances, 0, false, 'divide'));
-        this.excelPlayerValues.set('NP Shots / App', this.createFormula(this.excelPlayerValues.get('NP Shots'), playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('PnTchs / App', this.createFormula(this.excelPlayerValues.get('PenTchs'), playerAppearances, 1, false, 'divide'));
-        this.excelPlayerValues.set('Pts / App', this.createFormula(this.excelPlayerValues.get('Pts'), playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('Shot Acc %', this.createFormula(this.excelPlayerValues.get('SOT'), playerShots, 2, true, 'divide'));
-        this.excelPlayerValues.set('Shots / App', this.createFormula(playerShots, playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('SIB / App', this.createFormula(this.excelPlayerValues.get('SIB'), playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('SOT / App', this.createFormula(this.excelPlayerValues.get('SOT'), playerAppearances, 2, false, 'divide'));
-        this.excelPlayerValues.set('SIB %', this.createFormula(this.excelPlayerValues.get('SIB'), playerShots, 2, true, 'divide'));
+        this.excelPlayerValues.set('BCC / App', this.createFormula(this.excelPlayerValues.get('BC Created'), playerAppearances, 'divide'));
+        this.excelPlayerValues.set('Bonus / App', this.createFormula(this.excelPlayerValues.get('Bonus'), playerAppearances, 'divide'));
+        this.excelPlayerValues.set('BPS / Start', this.createFormula(this.excelPlayerValues.get('BPS in Starts'), this.excelPlayerValues.get('Starts'), 'divide'));
+        this.excelPlayerValues.set('DC / Start', this.createFormula(this.excelPlayerValues.get('DC in Starts'), this.excelPlayerValues.get('Starts'), 'divide'));
+        this.excelPlayerValues.set('DC Pts / Start', this.createFormula(this.excelPlayerValues.get('Def Con Pts'), this.excelPlayerValues.get('Starts'), 'divide'));
+        this.excelPlayerValues.set('Total As / App', this.createFormula(this.excelPlayerValues.get('Total As'), playerAppearances, 'divide'));
+        this.excelPlayerValues.set('fsNPXG / App', this.createFormula(this.excelPlayerValues.get('fsNPXG'), playerAppearances, 'divide'));
+        this.excelPlayerValues.set('fsNPXPts / App', this.createFormula(fsNPXPts, playerAppearances, 'divide'));
+        this.excelPlayerValues.set('fsXA / App', this.createFormula(this.excelPlayerValues.get('fsXA'), playerAppearances, 'divide'));
+        this.excelPlayerValues.set('fsXG / App', this.createFormula(this.excelPlayerValues.get('fsXG'), playerAppearances, 'divide'));
+        this.excelPlayerValues.set('fsXPts / App', this.createFormula(fsXPts, playerAppearances, 'divide'));
+        this.excelPlayerValues.set('fsNPXPts / App', this.createFormula(fsNPXPts, playerAppearances, 'divide'));
+        this.excelPlayerValues.set('Gs / App', this.createFormula(this.excelPlayerValues.get('Gs'), playerAppearances, 'divide'));
+        this.excelPlayerValues.set('GIB %', this.createFormula(this.excelPlayerValues.get('GIB'), this.excelPlayerValues.get('Gs'), 'divide'));
+        this.excelPlayerValues.set('Header %', this.createFormula(this.excelPlayerValues.get('Headers'), playerShots, 'divide'));
+        this.excelPlayerValues.set('ICT Index / App', this.createFormula(this.excelPlayerValues.get('ICT Index'), playerAppearances, 'divide'));
+        this.excelPlayerValues.set('KP / App', this.createFormula(this.excelPlayerValues.get('KP'), playerAppearances, 'divide'));
+        this.excelPlayerValues.set('Mins / App', this.createFormula(this.excelPlayerValues.get('Mins'), playerAppearances, 'divide'));
+        this.excelPlayerValues.set('NP Shots / App', this.createFormula(this.excelPlayerValues.get('NP Shots'), playerAppearances, 'divide'));
+        this.excelPlayerValues.set('fsNPxG / Shot', this.createFormula(this.excelPlayerValues.get('fsNPXG'), this.excelPlayerValues.get('NP Shots'), 'divide'));
+        this.excelPlayerValues.set('PnTchs / App', this.createFormula(this.excelPlayerValues.get('PenTchs'), playerAppearances, 'divide'));
+        this.excelPlayerValues.set('Pts / App', this.createFormula(this.excelPlayerValues.get('Pts'), playerAppearances, 'divide'));
+        this.excelPlayerValues.set('Shot Acc %', this.createFormula(this.excelPlayerValues.get('SOT'), playerShots, 'divide'));
+        this.excelPlayerValues.set('Shots / App', this.createFormula(playerShots, playerAppearances, 'divide'));
+        this.excelPlayerValues.set('SIB / App', this.createFormula(this.excelPlayerValues.get('SIB'), playerAppearances, 'divide'));
+        this.excelPlayerValues.set('SOT / App', this.createFormula(this.excelPlayerValues.get('SOT'), playerAppearances, 'divide'));
+        this.excelPlayerValues.set('SIB %', this.createFormula(this.excelPlayerValues.get('SIB'), playerShots, 'divide'));
     }
 
     createFormula(left, right, operation = 'divide'){
         let retVal = 0.00;
+
+        // console.log(left + ' ' + operation  + ' ' + right);
 
         if(left !== null && left !== undefined && right !== null && right !== undefined){
             let leftNumber = Number(left);
@@ -160,6 +164,7 @@ export default class ExcelPlayerOutputObject {
             }
         }
 
+        // console.log('retVal ' + retVal);
         return retVal;
     }
 
